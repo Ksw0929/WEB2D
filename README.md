@@ -124,7 +124,7 @@ SRP Batcher와 Sprite Atlas를 각각 켜고 끄면서 Draw Calls, SetPass, 텍�
 
 ### 추가 분석 — SRP Batcher 적용 효과
 
-SRP ON/OFF 모두 Draw Calls는 5,001회로 같았지만, SetPass는 OFF의 5,001회에서 ON의 8회로 크게 감소했다. FPS도 OFF에서는 8~13, ON에서는 25~30으로 높게 나타났다.
+SRP ON/OFF 모두 Draw Calls는 5,001회로 같았지만, SetPass는 OFF의 5,001회에서 ON의 8회로 크게 감소했다. FPS도 SRP OFF에서는 8에서 13, ON에서는 25에서 30으로 높게 나타났다.
 
 이번 측정에서는 SRP Batcher가 그리기 명령 수를 줄이기보다 렌더링 상태를 설정하는 부담을 줄이는 데 효과가 있었던 것으로 해석할 수 있다. 따라서 Draw Calls가 같더라도 SetPass와 FPS를 함께 확인해야 한다.
 
@@ -571,7 +571,6 @@ GC Alloc은 해당 구간에서 새로 할당한 관리 메모리로, 2.6KB가 �
 | 8주차 — 벽에 Shadow Caster 2D를 추가했지만 그림자가 나타나지 않음 | Casting Source가 TilemapCollider2D로 지정되어 그림자 도형이 생성되지 않음. 합쳐진 충돌 도형은 CompositeCollider2D에 있었음 | Casting Source를 CompositeCollider2D로 변경하고, 조명의 Shadows 활성 상태를 확인한 뒤 그늘이 생성되는지 확인함 |
 | 12주차 — 이중원을 추가할 때 기존 바깥 링과 안쪽 링을 합칠 위치를 찾기 어려웠음 | 기존 그래프에서 링 마스크 출력과 마디·맥동을 곱하는 연결을 구분하기 어려웠음 | 두 링의 마스크를 Maximum으로 합친 뒤, 그 출력을 기존 Multiply의 링 입력에 연결하여 마디·맥동 계산을 유지함 |
 
-| | | |
 
 ---
 
