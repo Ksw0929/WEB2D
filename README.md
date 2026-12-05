@@ -122,6 +122,26 @@ SRP Batcher와 Sprite Atlas를 각각 켜고 끄면서 Draw Calls, SetPass, 텍�
 | :---: | :---: |
 | ![SRP ON](Images/3-on.png) | ![SRP OFF](Images/3-off.png) |
 
+### 추가 분석 — SRP Batcher 적용 효과
+
+SRP ON/OFF 모두 Draw Calls는 5,001회로 같았지만, SetPass는 OFF의 5,001회에서 ON의 8회로 크게 감소했다. FPS도 OFF에서는 8~13, ON에서는 25~30으로 높게 나타났다.
+
+이번 측정에서는 SRP Batcher가 그리기 명령 수를 줄이기보다 렌더링 상태를 설정하는 부담을 줄이는 데 효과가 있었던 것으로 해석할 수 있다. 따라서 Draw Calls가 같더라도 SetPass와 FPS를 함께 확인해야 한다.
+
+### 추가 분석 — Sprite Atlas 적용 결과
+
+Atlas 적용 전후에는 Draw Calls와 SetPass가 같았고, 텍스처 수도 112개로 유지되었다. 이번 기록에서는 Atlas 적용에 따른 드로우콜 감소가 관찰되지 않았다.
+
+텍스처 메모리는 SRP ON에서 38.1MB → 40MB, OFF에서 38MB → 38.9MB로 증가했다. 아틀라스와 원본 텍스처의 로딩 상태 등을 확인해야 정확한 원인을 알 수 있으며, 이 결과만으로 Atlas가 메모리를 절약했다고 판단할 수는 없다.
+
+FPS는 Atlas 적용 후 SRP ON에서는 소폭 낮아지고 OFF에서는 소폭 높아졌다. 변화 방향이 일정하지 않으므로 Atlas의 성능 효과를 판단하려면 같은 조건에서 반복 측정할 필요가 있다.
+
+### 추가 분석 — Frame Debugger 기록 해석
+
+Frame Debugger에 기록한 트리 항목 수와 드로우콜 줄 수는 Stats의 Draw Calls와 차이가 있었다. 특히 SRP ON에서 기록한 7줄을 실제 Draw Calls 7회로 해석하면 Stats의 5,001회와 맞지 않는다.
+
+트리는 펼친 상태와 이벤트 묶음에 따라 보이는 줄 수가 달라질 수 있으므로, 화면에 보이는 줄 수를 전체 그리기 명령 수와 동일하게 취급하면 안 된다. 해당 기록은 관찰한 트리 구조로 구분하고, 전체 Draw Calls와 개별 렌더링 이벤트는 따로 확인해야 한다.
+
 ## 4주차 — Tilemap 렌더링 최적화
 
 ### 실습 내용 정리
